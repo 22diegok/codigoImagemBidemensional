@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Meu Gerador de QR Code</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+    
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f0f2f5;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+        }
+        .container {
+            background-color: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.1);
+            text-align: center;
+            max-width: 350px;
+            width: 100%;
+        }
+        h1 {
+            color: #333;
+            margin-bottom: 20px;
+            font-size: 24px;
+        }
+        input {
+            width: 85%;
+            padding: 12px;
+            margin-bottom: 15px;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            font-size: 16px;
+            outline: none;
+            transition: border-color 0.3s;
+        }
+        input:focus {
+            border-color: #007bff;
+        }
+        button {
+            width: 93%;
+            padding: 12px;
+            background-color: #007bff;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: background-color 0.3s;
+        }
+        button:hover {
+            background-color: #0056b3;
+        }
+        #qrcode {
+            margin-top: 25px;
+            display: flex;
+            justify-content: center;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h1>Gerador de QR Code</h1>
+        <input type="text" id="text-input" placeholder="Cole o link ou texto aqui...">
+        <button onclick="gerarQRCode()">Gerar QR Code</button>
+        
+        <div id="qrcode"></div>
+    </div>
+
+    <script>
+        // Inicializa a biblioteca de QR Code apontando para a nossa div
+        const qrcodeContainer = document.getElementById("qrcode");
+        const qrcode = new QRCode(qrcodeContainer, {
+            width: 200,
+            height: 200,
+            colorDark : "#000000",
+            colorLight : "#ffffff"
+        });
+
+        function gerarQRCode() {
+            const inputTexto = document.getElementById("text-input").value;
+            
+            if (inputTexto.trim() === "") {
+                alert("Por favor, digite ou cole algum link/texto!");
+                return;
+            }
+
+            // Atualiza o QR Code com o texto do input
+            qrcode.makeCode(inputTexto);
+        }
+    </script>
+
+</body>
+</html>
